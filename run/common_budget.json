@@ -1,0 +1,5 @@
+{
+  "target_steps": 3000000,
+  "protocol_hash": "4c4ceac1e488c4942756f5a18e70b135f5a6ffa7e66770d7e7b0e33333405bb9",
+  "policy": "All hosts use a common target budget; extend all by 300000 if any host is still improving. Hard stop after 4500000. Failure of accuracy or plateau gate blocks editing."
+}

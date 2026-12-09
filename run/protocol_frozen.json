@@ -1,0 +1,136 @@
+{
+  "experiment_id": "strong_dimenetpp_lumo_v1",
+  "status": "preregistered_not_completed",
+  "protocol_origin": "User-pasted full protocol; named external Library plans were not accessed",
+  "model": {
+    "hidden_channels": 128,
+    "out_channels": 1,
+    "num_blocks": 4,
+    "int_emb_size": 64,
+    "basis_emb_size": 8,
+    "out_emb_channels": 256,
+    "num_spherical": 7,
+    "num_radial": 6,
+    "cutoff": 5.0,
+    "max_num_neighbors": 32,
+    "envelope_exponent": 5,
+    "num_before_skip": 1,
+    "num_after_skip": 2,
+    "num_output_layers": 3,
+    "act": "swish",
+    "output_initializer": "zeros"
+  },
+  "data": {
+    "dataset": "PyG_QM9",
+    "expected_size": 130831,
+    "target_index": 3,
+    "target_name": "LUMO",
+    "target_unit": "eV",
+    "report_unit": "meV",
+    "normalization": "identity",
+    "split_seed": 42,
+    "sizes": {
+      "train": 110000,
+      "baseline_val": 8744,
+      "development": 256,
+      "selection": 1000,
+      "test": 10831
+    }
+  },
+  "training": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "batch_size": 32,
+    "steps": 3000000,
+    "optimizer": "Adam",
+    "amsgrad": true,
+    "loss": "MAE",
+    "lr": 0.001,
+    "warmup_steps": 3000,
+    "decay_rate": 0.01,
+    "decay_steps": 4000000,
+    "ema_decay": 0.999,
+    "clip_norm": 10,
+    "val_interval": 10000,
+    "checkpoint_interval": 10000
+  },
+  "quality": {
+    "max_val_mae_meV": 25.0,
+    "plateau_window_steps": 300000,
+    "plateau_max_improvement_meV": 0.25,
+    "extension_steps": 300000,
+    "max_extension_steps": 1500000,
+    "extension_policy": "All hosts use a common target budget; extend all by 300000 if any host is still improving. Hard stop after 4500000. Failure of accuracy or plateau gate blocks editing."
+  },
+  "editor": {
+    "requested_model": "gpt-6.2-astra",
+    "reasoning_effort": "xhigh",
+    "conditions": [
+      "weights",
+      "no_weights"
+    ],
+    "trials": [
+      0,
+      1,
+      2
+    ],
+    "max_candidates": 8,
+    "unique_development_labels": 256,
+    "detail_cases_random": 16,
+    "detail_cases_high_error": 16,
+    "detail_seed": 61209,
+    "gradient_allowed": false,
+    "require_presealed_rationale": true,
+    "require_post_feedback_judgment": true,
+    "require_actual_model_identity": true,
+    "reasoning_record": "Concise evidence-based decision summary, not private chain of thought",
+    "isolation": "External editor sees only a serialized request; do not run experimental editor as an unrestricted shared-workspace agent"
+  },
+  "controls": {
+    "calibration": {
+      "methods": [
+        "identity",
+        "offset_l1",
+        "affine_l1"
+      ]
+    },
+    "finetune": {
+      "learning_rates": [
+        1e-05,
+        0.0001
+      ],
+      "steps": [
+        100,
+        500
+      ],
+      "batch_size": 32,
+      "seed": 7301,
+      "clip_norm": 10
+    }
+  },
+  "statistics": {
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 7319,
+    "relative_improvement_working_target": 0.02,
+    "aggregation": "Mean paired absolute-error improvements over 3 trials within each host, then equal mean over 3 hosts; no prediction ensemble",
+    "interval_scope": "Paired test-molecule bootstrap conditional on fixed hosts and edits; does not quantify training-seed or editor-population uncertainty"
+  },
+  "implementation_choices": [
+    "Pin existing torch2.3.1/PyG2.6.1 rather than silently upgrade an existing environment",
+    "No target standardization; inputs only z and pos; model raw output eV",
+    "Seed42 random split and max_num_neighbors32 fixed before training",
+    "Validation/checkpoint interval10000 and exponential decay .01 over4m follow author config",
+    "User clip norm10 retained; original trainer may differ",
+    "Uniform extension300k with maximum1.5m added is an explicit operational choice",
+    "Calibration and finetune candidate grid specified above are new implementation choices",
+    "Current QM9 may overlap prior project tasks; within this experiment held-out partitions remain disjoint; do not claim dataset-level novelty"
+  ],
+  "sources": [
+    "https://github.com/gasteigerjo/dimenet/blob/master/config_pp.yaml",
+    "https://pytorch-geometric.readthedocs.io/en/2.6.1/_modules/torch_geometric/nn/models/dimenet.html",
+    "https://pytorch-geometric.readthedocs.io/en/2.6.1/generated/torch_geometric.datasets.QM9.html"
+  ]
+}

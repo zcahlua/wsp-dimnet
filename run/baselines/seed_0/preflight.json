@@ -1,0 +1,12 @@
+{
+  "missing_modules": [
+    "torch_cluster",
+    "torch_sparse",
+    "torch_scatter",
+    "scipy"
+  ],
+  "cuda_available": false,
+  "mps_available": false,
+  "torch": "2.3.1",
+  "remedy": "Install the pinned requirements and PyG compiled extensions matching the exact torch/CPU or CUDA wheel ABI; see README.md."
+}

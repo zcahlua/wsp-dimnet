@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/pipeline.py", line 590, in <module>
+    main()
+  File "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/pipeline.py", line 563, in main
+    experiment = Experiment(args)
+                 ^^^^^^^^^^^^^^^^
+  File "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/pipeline.py", line 128, in __init__
+    self.gates, self.hosts = load_host_gates(self.run, self.protocol, self.split)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/pipeline.py", line 61, in load_host_gates
+    quality = read_json(folder / "quality.json")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/pipeline.py", line 30, in read_json
+    return json.loads(Path(path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zcahlua/miniforge3/envs/cbcos/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zcahlua/miniforge3/envs/cbcos/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/run/baselines/seed_0/quality.json'

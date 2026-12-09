@@ -1,0 +1,8 @@
+{
+  "status": "failed_before_install",
+  "command": "uv pip install --python <existing venv> scipy==1.14.1 torch-scatter==2.1.2 torch-sparse==0.6.18 torch-cluster==1.6.3 -f https://data.pyg.org/whl/torch-2.3.0+cpu.html",
+  "exit_code": 2,
+  "observed_error": "Failed to read --find-links URL after 3 retries; tcp connect error: Operation not permitted (os error 1)",
+  "environment_modified": false,
+  "note": "Recorded from actual command output. This is an environment network restriction, not evidence about DimeNet++ or WSP performance. No approval prompt was submitted."
+}

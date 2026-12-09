@@ -1,0 +1,7 @@
+{
+  "status": "blocked",
+  "exception": "RuntimeError",
+  "message": "DimeNet++ dependencies unavailable: torch_cluster, torch_sparse, torch_scatter, scipy",
+  "formal_baseline_completed": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/train.py\", line 290, in main\n    result = run(args)\n             ^^^^^^^^^\n  File \"/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/train.py\", line 136, in run\n    raise RuntimeError(\"DimeNet++ dependencies unavailable: \" + \", \".join(status[\"missing_modules\"]))\nRuntimeError: DimeNet++ dependencies unavailable: torch_cluster, torch_sparse, torch_scatter, scipy\n"
+}

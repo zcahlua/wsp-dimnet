@@ -1,0 +1,73 @@
+[
+  {
+    "name": "preflight",
+    "argv": [
+      "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/bin/python",
+      "preflight.py",
+      "--run-dir",
+      "run"
+    ],
+    "exit_code": 2,
+    "elapsed_seconds": 1.3914527893066406,
+    "log": "run/preflight_execution.log"
+  },
+  {
+    "name": "train_all",
+    "argv": [
+      "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/bin/python",
+      "train_all.py",
+      "--run-dir",
+      "run",
+      "--max-steps",
+      "2"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 0.6516742706298828,
+    "log": "run/train_all_execution.log"
+  },
+  {
+    "name": "editing_gate",
+    "argv": [
+      "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/bin/python",
+      "pipeline.py",
+      "--run-dir",
+      "run",
+      "start",
+      "--condition",
+      "weights",
+      "--seed",
+      "0",
+      "--trial",
+      "0"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 1.0983469486236572,
+    "log": "run/editing_gate_execution.log"
+  },
+  {
+    "name": "final_test_gate",
+    "argv": [
+      "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/bin/python",
+      "pipeline.py",
+      "--run-dir",
+      "run",
+      "test"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 1.0969407558441162,
+    "log": "run/final_test_gate_execution.log"
+  },
+  {
+    "name": "unit_tests",
+    "argv": [
+      "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--junitxml=run/unit_tests.xml"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 1.556213140487671,
+    "log": "run/unit_tests_execution.log"
+  }
+]

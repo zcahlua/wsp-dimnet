@@ -1,0 +1,80 @@
+{
+  "status": "blocked_model_initialization",
+  "protocol_hash": "4c4ceac1e488c4942756f5a18e70b135f5a6ffa7e66770d7e7b0e33333405bb9",
+  "started_unix": 1796750218.738421,
+  "environment": {
+    "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:29:05) [Clang 19.1.7 ]",
+    "executable": "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/bin/python",
+    "platform": "macOS-15.7.7-arm64-arm-64bit",
+    "cuda_available": false,
+    "cuda_devices": 0,
+    "mps_available": false,
+    "torch_threads": 10,
+    "dependencies": {
+      "torch": {
+        "available": true,
+        "version": "2.3.1"
+      },
+      "torch_geometric": {
+        "available": true,
+        "version": "2.6.1"
+      },
+      "torch_cluster": {
+        "available": false,
+        "version": null
+      },
+      "torch_sparse": {
+        "available": false,
+        "version": null
+      },
+      "torch_scatter": {
+        "available": false,
+        "version": null
+      },
+      "scipy": {
+        "available": false,
+        "version": null
+      },
+      "sympy": {
+        "available": true,
+        "version": "1.14.0"
+      },
+      "numpy": {
+        "available": true,
+        "version": "1.26.4"
+      },
+      "filelock": {
+        "available": true,
+        "version": "3.32.0"
+      },
+      "pytest": {
+        "available": true,
+        "version": "8.4.2"
+      }
+    }
+  },
+  "formal_training_completed": false,
+  "astra_trajectories_run": 0,
+  "selection_predictions": 0,
+  "test_predictions": 0,
+  "dataset": {
+    "count": 130831,
+    "sizes": {
+      "train": 110000,
+      "baseline_val": 8744,
+      "development": 256,
+      "selection": 1000,
+      "test": 10831
+    },
+    "split_sha256": "603b9d4e7883170d9acea80f770c683f3b2a8c961b63fc4bccfb4d8fdda27fd7",
+    "identity_sha256": "ba632172eef2f97e46472976ca7c17a1a9d5bda740cd4f00888b683d002ec53d",
+    "processed_file_sha256": "ec06d268c671ac51449b678dc0aa3bfc3226ae5a32b43d81dbd06971d8c90878",
+    "access_note": "PyG deserializes the full processed container. Split construction uses IDs only; no development, selection, or test targets are exported or scored."
+  },
+  "error": {
+    "type": "ModuleNotFoundError",
+    "message": "No module named 'scipy'",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/preflight.py\", line 65, in run\n    model = rt.make_model(protocol).to(args.device)\n            ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/runtime.py\", line 89, in make_model\n    return DimeNetPlusPlus(**model_config(protocol))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/lib/python3.11/site-packages/torch_geometric/nn/models/dimenet.py\", line 789, in __init__\n    super().__init__(\n  File \"/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/lib/python3.11/site-packages/torch_geometric/nn/models/dimenet.py\", line 530, in __init__\n    self.sbf = SphericalBasisLayer(num_spherical, num_radial, cutoff,\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/lib/python3.11/site-packages/torch_geometric/nn/models/dimenet.py\", line 84, in __init__\n    from torch_geometric.nn.models.dimenet_utils import (\n  File \"/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/.venv/lib/python3.11/site-packages/torch_geometric/nn/models/dimenet_utils.py\", line 5, in <module>\n    from scipy import special as sp\nModuleNotFoundError: No module named 'scipy'\n"
+  },
+  "ended_unix": 1796750219.4087338
+}

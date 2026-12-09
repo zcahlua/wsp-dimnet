@@ -1,0 +1,14 @@
+{
+  "protocol": "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/experiments/strong_dimenetpp_v1/protocol.json",
+  "data_root": "/Users/zcahlua/Desktop/weight space programming/实验/wsp_gnn/data/QM9",
+  "run_dir": "run/baselines/seed_0",
+  "split": "run/split.json",
+  "seed": 0,
+  "device": "cpu",
+  "threads": 1,
+  "target_steps": 3000000,
+  "max_steps": 2,
+  "benchmark": false,
+  "benchmark_steps": 10,
+  "preflight": false
+}
